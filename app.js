@@ -19,13 +19,16 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-mongoose.connect('mongodb://localhost:27017');
+mongoose.connect('mongodb://127.0.0.1:27017/IELTSstudentmanagetment-server');
 mongoose.connection.on('connected', () => {
-  console.log("connected");
-})
-mongoose.connection.on('', () => {
-  console.log("connected");
-})
+  console.log("Đã kết nối thành công với MongoDB (Docker)!");
+});
+mongoose.connection.on('error', (err) => {
+  console.error("Lỗi kết nối MongoDB:", err);
+});
+mongoose.connection.on('disconnected', () => {
+  console.log("Đã ngắt kết nối MongoDB.");
+});
 
 app.use('/api/v1/', require('./routes/index'));
 app.use('/api/v1/users', require('./routes/users'));
